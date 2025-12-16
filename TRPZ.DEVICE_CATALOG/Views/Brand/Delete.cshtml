@@ -1,0 +1,24 @@
+﻿@model TRPZ.DEVICE_CATALOG.Models.Brand
+
+@{
+    ViewData["Title"] = "Видалити бренд";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h3>Ви впевнені, що хочете видалити цей бренд?</h3>
+        <p>Увага: Якщо видалити бренд, можуть зникнути (або перестати працювати) товари, пов'язані з ним!</p>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>@Model.Name</h4>
+            <hr />
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+                <input type="submit" value="Підтвердити видалення" class="btn btn-danger" />
+            </form>
+        </div>
+    </div>
+</div>

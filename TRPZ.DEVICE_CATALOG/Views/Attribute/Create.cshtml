@@ -1,0 +1,41 @@
+﻿@model TRPZ.DEVICE_CATALOG.Models.Attribute
+
+@{
+    ViewData["Title"] = "Додати характеристику";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Створення характеристики</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <small class="text-muted">Наприклад: "Колір", "Діагональ екрану", "Тип процесора"</small>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Name" class="control-label fw-bold mb-1">Назва</label>
+                            <input asp-for="Name" class="form-control" placeholder="Введіть назву..." />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">Зберегти</button>
+                            <a asp-action="Index" class="btn btn-secondary">Назад до списку</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

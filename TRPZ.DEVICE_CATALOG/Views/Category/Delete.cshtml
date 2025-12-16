@@ -1,0 +1,24 @@
+﻿@model TRPZ.DEVICE_CATALOG.Models.Category
+
+@{
+    ViewData["Title"] = "Видалити категорію";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h3>Ви впевнені, що хочете видалити цю категорію?</h3>
+        <p>Увага: Товари цієї категорії можуть втратити прив'язку!</p>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>@Model.Name</h4>
+            <hr />
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+                <input type="submit" value="Підтвердити видалення" class="btn btn-danger" />
+            </form>
+        </div>
+    </div>
+</div>

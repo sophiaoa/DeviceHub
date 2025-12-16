@@ -1,0 +1,28 @@
+﻿@model TRPZ.DEVICE_CATALOG.Models.Attribute
+
+@{
+    ViewData["Title"] = "Видалити характеристику";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h3>Ви впевнені, що хочете видалити цю характеристику?</h3>
+        <p>Увага: Якщо видалити характеристику (наприклад, "Колір"), вона зникне з усіх товарів, де була заповнена!</p>
+    </div>
+
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+        <div class="card-body text-center">
+            <h4 class="card-title text-primary">@Model.Name</h4>
+            <p class="text-muted">ID: @Model.Id</p>
+            <hr />
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-center gap-2">
+                    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+                    <input type="submit" value="Так, видалити" class="btn btn-danger" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
